@@ -1,10 +1,97 @@
 # NEXUS
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue) ![Platform: Linux](https://img.shields.io/badge/Platform-Linux-lightgrey)
 
-NEXUS is a local, CPU-first compute and data observatory.
+**Understand your data and the machine that processes it.**
 
-## Phase 2 observability
+NEXUS is a local, Linux-native, CPU-first compute and data observatory. It connects useful analytical workloads with measured system behavior, making resource-conscious data analysis accessible on ordinary hardware.
+
+Unlike a standalone system monitor, NEXUS aims to explain resource use in the context of actual data work. Unlike a synthetic benchmark, it starts with useful analytical output. It is not a hardware-management tool or a replacement for a full monitoring stack.
+
+> **Development status:** Early-stage Python project (0.1.0). The CLI, observatory and dataset profiler are implemented, as are foundational analysis operations exposed through Python. Scheduling, persistence, the dashboard and accelerator integration are planned, not available features.
+
+## Capabilities
+
+| Component | Current implementation |
+| --- | --- |
+| Diagnostics | Read-only system, runtime and capability inspection |
+| Linux observatory | CPU, memory, swap, load, PSI, disk counters, thermal sensors and bounded process snapshots |
+| Dataset engine | Streaming CSV, JSONL and read-only SQLite profiling; fingerprints and bounded metadata |
+| Workload telemetry | Correlation of profiling and observed telemetry using monotonic time |
+| Python analysis API | Descriptive statistics, exact quantiles, Pearson/Spearman correlations, IQR and Z-score outlier methods, bounded single-key grouped aggregation |
+| Scheduler, storage, web UI, OpenCL | Planned; see the [roadmap](ROADMAP.md) |
+
+## Quick start
+
+Requirements: Linux, Python 3.11 or later, Git and a Python virtual environment. No GPU or root privileges are required. The current Python package declares no third-party runtime dependencies.
+
+```bash
+git clone https://github.com/OMDESHMUKH1045/NEXUS.git
+cd NEXUS
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e .
+nexus --help
+nexus doctor
+nexus observe --interval 1 --samples 5
+```
+
+Profile a small example dataset:
+
+```bash
+printf 'group,value\nA,10\nA,20\nB,30\n' > /tmp/nexus-example.csv
+nexus profile /tmp/nexus-example.csv --json
+```
+
+Other supported sources:
+
+```bash
+nexus profile data.jsonl --json
+nexus profile data.sqlite --table records --json
+nexus profile data.csv --max-rows 100 --json
+```
+
+The JSON profile can contain sampled dataset values and source paths. Review output before sharing it.
+
+## Architecture at a glance
+
+```mermaid
+flowchart LR
+    CLI[CLI] --> D[Diagnostics]
+    CLI --> O[Linux observatory]
+    CLI --> P[Dataset profiler]
+    L[Linux proc and sys] --> O
+    S[CSV / JSONL / SQLite] --> P
+    S --> A[Typed source adapter]
+    A --> N[Bounded Python analysis operations]
+    O --> T[Workload telemetry summary]
+    P --> T
+    P --> J[Profile output]
+    T --> J
+```
+
+The analysis API is currently separate from the CLI profiling command. See [ARCHITECTURE.md](ARCHITECTURE.md) for current boundaries and the planned system design.
+
+## Design commitments
+
+- CPU-first and local execution.
+- No privileged hardware changes; read-only telemetry and SQLite inputs.
+- Explicit limits on sampling history, profiling metadata and analysis materialization.
+- Missing measurements are represented as unavailable, never fabricated as zero.
+- Measure performance before making speed or overhead claims.
+
+## Development and contributions
+
+```bash
+python -m pip install -e '.[test]'
+python -m pytest
+```
+
+Start with the [contributing guide](CONTRIBUTING.md), [architecture](ARCHITECTURE.md) and [roadmap](ROADMAP.md). Reproducible bug reports, small test fixtures, numerical correctness checks and documentation are welcome.
+
+## Implementation details
+
+### Phase 2 observability
 
 The read-only observatory samples Linux `/proc` and `/sys` interfaces. It
 collects CPU counter deltas, load, memory and swap, Linux PSI, thermal
@@ -46,7 +133,7 @@ Phase 2 was manually verified with the project test suite, `nexus doctor`, and
 a five-sample observation session. Collector-overhead measurement is not yet
 implemented; NEXUS makes no claim about observer overhead.
 
-## Phase 3 dataset profiling
+### Phase 3 dataset profiling
 
 NEXUS can run one finite, synchronous CPU workload against a local CSV,
 JSONL, or SQLite table:
@@ -68,3 +155,7 @@ samples inside that workload's monotonic interval are summarized, and
 short workloads report insufficient coverage rather than fabricating
 utilization. SQLite sources are opened read-only and no application database
 or persistent telemetry is created.
+
+## License
+
+NEXUS is distributed under the [MIT License](LICENSE).
