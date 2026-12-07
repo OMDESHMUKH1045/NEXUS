@@ -5,6 +5,51 @@ resource behavior of useful analytical workloads. It is not a benchmark
 generator or a hardware-management tool. CPU-only operation is the primary
 execution path; OpenCL is an optional, measured backend.
 
+## Implementation status
+
+This document describes both the implemented foundation and the target
+architecture. Do not interpret the planned service interfaces below as
+available APIs. The historical Phase 0 host inspection is development context,
+not a minimum hardware specification.
+
+| Boundary | Status |
+| --- | --- |
+| CLI, configuration, diagnostics | Implemented |
+| Read-only Linux sampling and bounded in-memory history | Implemented |
+| CSV, JSONL and read-only SQLite profiling | Implemented |
+| Monotonic workload/telemetry correlation for profiling | Implemented |
+| Typed synchronous CPU analysis, Phases 4A–4D | Implemented as Python APIs |
+| Scheduler, DAG, persistent storage, experiments, API, dashboard, OpenCL | Planned |
+
+### Current execution paths
+
+```mermaid
+flowchart TD
+    CLI[CLI] --> Doctor[Runtime diagnostics]
+    CLI --> Observe[Finite observation]
+    CLI --> Profile[Finite dataset profiling]
+    Linux[Linux proc and sys] --> Sampler[Bounded telemetry sampler]
+    Sampler --> Observe
+    Sampler --> Correlate[Monotonic interval summary]
+    Sources[Local dataset sources] --> Profile
+    Profile --> Correlate
+    Correlate --> Result[Profile result]
+    Profile --> Result
+    Sources --> Adapter[Typed analysis adapter]
+    Adapter --> Analysis[Synchronous CPU analysis API]
+    Analysis --> Output[Typed analysis results]
+```
+
+The current profile command is finite and synchronous; it does not submit
+jobs to a scheduler or persist telemetry. The analysis operations are
+separately callable through Python. Missing sensors and insufficient
+sampling coverage must remain explicit. No observer overhead or accelerator
+speedup is claimed until measured.
+
+The remaining sections describe architectural intentions where those
+subsystems are not yet implemented. See [ROADMAP.md](ROADMAP.md) for phase
+boundaries and verification requirements.
+
 ## Phase 0 Scope and Constraints
 
 This repository started empty apart from two project skills:
