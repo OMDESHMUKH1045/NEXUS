@@ -4,6 +4,36 @@ This roadmap is intentionally incremental. Each phase must leave the
 repository runnable, tested with small fixtures, and documented before the
 next phase begins.
 
+## Public milestone overview
+
+Current focus: finish the bounded CPU analysis foundation before adding
+concurrent scheduling. The detailed phase checklist below remains the
+source of truth. Milestones are goals, not release-date commitments.
+
+| Milestone | Scope | Status |
+| --- | --- | --- |
+| Foundation | Package, diagnostics, observatory and dataset profiler (Phases 0–3) | Implemented; Phase 2–3 verification recorded |
+| CPU analysis | Statistics, correlations, outliers and grouped aggregation (Phase 4A–4D) | Implemented; broader analysis work remains |
+| Execution | Bounded scheduler and dependency-aware DAG (Phases 5–6) | Planned |
+| Reproducibility | Storage and experiments (Phases 7–8) | Planned |
+| Interface | API, dashboard, telemetry and compute timeline (Phases 9–12) | Planned |
+| Measurement | Optional acceleration, adaptive scheduling, resource correlation and reporting (Phases 13–16) | Planned |
+| Stabilization | Performance evidence, integration and polish (Phase 17) | Planned |
+
+### Near-term community and release readiness
+
+- [x] Adopt the MIT license.
+- [x] Document installation, CLI usage and implemented capabilities.
+- [x] Clarify current and planned architecture.
+- [ ] Verify automated Linux tests across supported Python versions.
+- [ ] Measure observer overhead using a reproducible baseline and representative workloads.
+- [ ] Prepare release notes, validate wheel/source distribution builds, and publish a tagged release when verification passes.
+- [ ] Consider PyPI publication after checking package-name availability and distribution metadata.
+
+Before promoting any feature, document its limits, relevant tests and
+observed behavior. Performance claims must include measurement conditions
+and methodology; lack of measurements is not evidence of low overhead.
+
 ## Phase 0 — Architecture
 
 - [x] Inspect the empty repository and safe runtime environment.
