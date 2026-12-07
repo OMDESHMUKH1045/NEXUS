@@ -1,5 +1,7 @@
 # NEXUS
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 NEXUS is a local, CPU-first compute and data observatory.
 
 ## Phase 2 observability
