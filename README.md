@@ -1,12 +1,10 @@
 # NEXUS
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue) ![Platform: Linux](https://img.shields.io/badge/Platform-Linux-lightgrey)
+[![License: MIT](https://img.shields.io/badge/License-MIT-238636)](LICENSE) ![Linux](https://img.shields.io/badge/Linux-245997) ![Python 3.11+](https://img.shields.io/badge/Python%203.11%2B-563d86) ![CLI](https://img.shields.io/badge/CLI-116466) [![CI](https://github.com/OMDESHMUKH1045/NEXUS/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/OMDESHMUKH1045/NEXUS/actions/workflows/ci.yml)
 
-**Understand your data and the machine that processes it.**
+[Quick start](#quick-start) · [Capabilities](#capabilities) · [Development and contributions](#development-and-contributions)
 
-NEXUS is a local, Linux-native, CPU-first compute and data observatory. It connects useful analytical workloads with measured system behavior, making resource-conscious data analysis accessible on ordinary hardware.
-
-Unlike a standalone system monitor, NEXUS aims to explain resource use in the context of actual data work. Unlike a synthetic benchmark, it starts with useful analytical output. It is not a hardware-management tool or a replacement for a full monitoring stack.
+Profile a CSV, JSONL file or SQLite table and see what the work costs your Linux machine. Run `nexus doctor` to check the environment, then try the [sample dataset](#quick-start) to inspect the profile and resource measurements together.
 
 > **Development status:** Early-stage Python project (0.1.0). The CLI, observatory and dataset profiler are implemented, as are foundational analysis operations exposed through Python. Scheduling, persistence, the dashboard and accelerator integration are planned, not available features.
 
